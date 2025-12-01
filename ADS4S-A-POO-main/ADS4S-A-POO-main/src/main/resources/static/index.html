@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="theme-light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Buddy | Gestão de Interesses de Adoção</title>
+    <link rel="stylesheet" href="css/InteresseAdoacao.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="top-bar">
+        <div class="brand">
+            <span class="logo" aria-hidden="true">🐾</span>
+            <div class="brand-text">
+                <h1>My Buddy</h1>
+                <p>Gestão de Interesses de Adoção</p>
+            </div>
+        </div>
+        <div class="actions">
+            <button id="toggleTheme" class="ghost-button" aria-label="Alternar tema">
+                <span class="icon" aria-hidden="true">🌙</span>
+                <span class="text">Tema</span>
+            </button>
+            <button id="logoutButton" class="ghost-button" aria-label="Sair">
+                <span class="icon" aria-hidden="true">⎋</span>
+                <span class="text">Sair</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="page" id="app">
+        <section class="filters" aria-labelledby="filterTitle">
+            <div class="filters__header">
+                <h2 id="filterTitle">Filtros</h2>
+                <button id="resetFilters" class="ghost-button">Limpar</button>
+            </div>
+            <div class="filters__grid">
+                <label class="field">
+                    <span class="field__label">Pet</span>
+                    <select id="petFilter" class="field__input">
+                        <option value="">Todos os pets</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span class="field__label">Status</span>
+                    <select id="statusFilter" class="field__input">
+                        <option value="">Todos os status</option>
+                        <option value="PENDENTE">Pendente</option>
+                        <option value="APROVADO">Aprovado</option>
+                        <option value="REJEITADO">Rejeitado</option>
+                    </select>
+                </label>
+                <label class="field field--wide">
+                    <span class="field__label">Buscar por usuário</span>
+                    <input id="userFilter" type="search" placeholder="Digite o nome do usuário" class="field__input" autocomplete="off">
+                </label>
+            </div>
+        </section>
+
+        <section class="feedback">
+            <p id="loadingMessage" class="feedback__message" role="status" aria-live="polite">Carregando interesses...</p>
+            <p id="errorMessage" class="feedback__message feedback__message--error" role="alert" hidden></p>
+            <p id="successMessage" class="feedback__message feedback__message--success" role="status" hidden></p>
+        </section>
+
+        <section class="interests" aria-live="polite" aria-busy="false">
+            <div id="emptyState" class="empty-state" hidden>
+                <span class="empty-state__icon" aria-hidden="true">🐶</span>
+                <p class="empty-state__title">Nenhum interesse encontrado</p>
+                <p class="empty-state__description">Ajuste os filtros ou aguarde novos interessados.</p>
+            </div>
+            <div id="interestsList" class="interests__grid" role="list"></div>
+        </section>
+    </main>
+
+    <div id="petModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="modal__backdrop" id="modalBackdrop"></div>
+        <div class="modal__content" role="document">
+            <button class="modal__close" id="closeModal" aria-label="Fechar modal">×</button>
+            <div class="modal__body">
+                <div class="modal__header">
+                    <h3 id="modalTitle" class="modal__title">Detalhes do Pet</h3>
+                    <p id="modalSubtitle" class="modal__subtitle"></p>
+                </div>
+                <dl class="modal__details" id="modalDetails"></dl>
+            </div>
+        </div>
+    </div>
+
+    <template id="interestCardTemplate">
+        <article class="interest-card" role="listitem">
+            <header class="interest-card__header">
+                <div class="interest-card__info">
+                    <h3 class="interest-card__title"></h3>
+                    <p class="interest-card__meta"></p>
+                </div>
+                <span class="interest-card__status"></span>
+            </header>
+            <div class="interest-card__body">
+                <p class="interest-card__user"></p>
+                <p class="interest-card__message"></p>
+            </div>
+            <footer class="interest-card__footer">
+                <button class="interest-card__button interest-card__button--details">Detalhes do pet</button>
+                <div class="interest-card__actions" hidden>
+                    <button class="interest-card__button interest-card__button--approve">Aprovar</button>
+                    <button class="interest-card__button interest-card__button--reject">Rejeitar</button>
+                </div>
+            </footer>
+        </article>
+    </template>
+
+    <script src="js/GestaoInteresseAdocao.js" type="module"></script>
+</body>
+</html>
